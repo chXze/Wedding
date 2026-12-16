@@ -24,7 +24,7 @@
             -webkit-backdrop-filter: blur(24px);
             padding: 36px 25px;
             border-radius: 28px;
-            box-shadow: 0 20px 45px rgba(95, 10, 35, 0.12);
+            box-shadow: 0 20px 45px rgba(85, 8, 30, 0.14);
             text-align: center;
             max-width: 400px;
             width: 100%;
@@ -36,22 +36,22 @@
             width: 100%;
             padding: 13px 16px;
             margin-bottom: 24px;
-            border: 1px solid rgba(95, 10, 35, 0.18);
+            border: 1px solid rgba(85, 8, 30, 0.2);
             border-radius: 16px;
             font-size: 16px;
             box-sizing: border-box;
             outline: none;
-            background: rgba(255, 255, 255, 0.65);
+            background: rgba(255, 255, 255, 0.7);
             color: #2c181e;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         input[type="text"]:focus { 
-            border-color: rgba(95, 10, 35, 0.5);
-            box-shadow: 0 0 0 3px rgba(95, 10, 35, 0.08);
+            border-color: rgba(85, 8, 30, 0.55);
+            box-shadow: 0 0 0 3px rgba(85, 8, 30, 0.08);
         }
         input[type="file"] { display: none; }
 
-        /* Прозрачная линза Liquid Glass чистого оттенка бургунди */
+        /* Глубокий оттенок бургунди с эффектом Liquid Glass */
         .btn {
             position: relative;
             display: block;
@@ -60,29 +60,26 @@
             font-weight: 600;
             letter-spacing: 0.3px;
             color: #ffffff;
-            text-shadow: 0 1px 4px rgba(45, 5, 18, 0.65);
+            text-shadow: 0 1px 4px rgba(35, 2, 12, 0.75);
             cursor: pointer;
             border-radius: 50px;
-            /* Чистый прозрачный тон бургунди без белого размытия по центру */
             background: linear-gradient(
                 180deg,
-                rgba(115, 15, 45, 0.42) 0%,
-                rgba(85, 8, 30, 0.54) 60%,
-                rgba(105, 12, 40, 0.46) 100%
+                rgba(92, 10, 34, 0.72) 0%,
+                rgba(68, 5, 24, 0.84) 60%,
+                rgba(84, 8, 30, 0.76) 100%
             );
             backdrop-filter: blur(12px) saturate(180%);
             -webkit-backdrop-filter: blur(12px) saturate(180%);
-            /* Тонкая стеклянная грань по периметру */
-            border: 1.5px solid rgba(255, 255, 255, 0.72);
-            /* Острые стеклянные блики по краям линзы и тёмная винная фаска */
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
             box-shadow: 
-                inset 0 2px 2px rgba(255, 255, 255, 0.85),
-                inset 0 -2px 2px rgba(255, 255, 255, 0.65),
-                inset 0 0 14px rgba(55, 4, 20, 0.52),
-                inset 4px 0 8px rgba(55, 4, 20, 0.28),
-                inset -4px 0 8px rgba(55, 4, 20, 0.28),
-                0 12px 24px rgba(75, 10, 30, 0.22),
-                0 2px 6px rgba(75, 10, 30, 0.14);
+                inset 0 2px 2px rgba(255, 255, 255, 0.75),
+                inset 0 -2px 2px rgba(255, 255, 255, 0.5),
+                inset 0 0 16px rgba(40, 2, 12, 0.65),
+                inset 4px 0 8px rgba(40, 2, 12, 0.35),
+                inset -4px 0 8px rgba(40, 2, 12, 0.35),
+                0 12px 24px rgba(65, 6, 22, 0.28),
+                0 2px 6px rgba(65, 6, 22, 0.18);
             transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
             -webkit-tap-highlight-color: transparent;
         }
@@ -90,14 +87,14 @@
             transform: scale(0.97);
             background: linear-gradient(
                 180deg,
-                rgba(95, 10, 35, 0.56) 0%,
-                rgba(70, 5, 24, 0.66) 100%
+                rgba(75, 6, 26, 0.85) 0%,
+                rgba(52, 3, 18, 0.92) 100%
             );
             box-shadow: 
-                inset 0 1px 2px rgba(255, 255, 255, 0.6),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.5),
-                inset 0 0 18px rgba(45, 3, 15, 0.6),
-                0 6px 14px rgba(75, 10, 30, 0.2);
+                inset 0 1px 2px rgba(255, 255, 255, 0.5),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.4),
+                inset 0 0 20px rgba(30, 1, 10, 0.7),
+                0 6px 14px rgba(65, 6, 22, 0.25);
         }
         #status { margin-top: 20px; font-size: 15px; font-weight: 500; line-height: 1.4; }
     </style>
@@ -106,7 +103,7 @@
 
 <div class="card">
     <h2>Делитесь моментами! 🥂</h2>
-    <p class="subtitle">Загрузите фото и видео с нашего праздника в семейный архив </p>
+    <p class="subtitle">Загрузите фото и видео с нашего праздника в общий архив в хорошем качестве</p>
     
     <input type="text" id="guestName" placeholder="Ваше имя (необязательно)">
     
@@ -119,7 +116,7 @@
 </div>
 
 <script>
-    const BOT_TOKEN = '9034464343:AAGGuUbuuU70MMWI7vc8KmWu5pOabIHBcQ8';
+    const PROXY_URL = 'https://weddin-tg.' + 'pugin005.workers.dev';
     const CHAT_ID = '-1005740624424';
 
     const fileInput = document.getElementById('fileInput');
@@ -150,10 +147,8 @@
                 formData.append('caption', caption);
             }
 
-            const url = 'https://api.' + 'telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
-
             try {
-                const response = await fetch(url, {
+                const response = await fetch(PROXY_URL, {
                     method: 'POST',
                     body: formData
                 });
@@ -164,7 +159,7 @@
                     errorReason = JSON.stringify(result);
                 }
             } catch (error) {
-                errorReason = 'Ошибка сети или блокировка без VPN: ' + error.message;
+                errorReason = 'Ошибка сети: ' + error.message;
             }
         }
 
