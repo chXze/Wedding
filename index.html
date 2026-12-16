@@ -8,7 +8,7 @@
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: #fdfbf7;
+            background: radial-gradient(circle at 50% 20%, #f9f3f4 0%, #ede0e3 100%);
             color: #333;
             display: flex;
             align-items: center;
@@ -19,55 +19,97 @@
             box-sizing: border-box;
         }
         .card {
-            background: #ffffff;
-            padding: 35px 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 238, 240, 0.88) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: 36px 25px;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(109, 26, 54, 0.12);
             text-align: center;
             max-width: 400px;
             width: 100%;
-            border: 1px solid #f0ebe1;
+            border: 1px solid rgba(255, 255, 255, 0.9);
         }
-        h2 { margin-top: 0; font-weight: 600; color: #2c2c2c; }
-        p.subtitle { color: #777; font-size: 15px; margin-bottom: 22px; }
+        h2 { margin-top: 0; font-weight: 600; color: #2c181e; }
+        p.subtitle { color: #7a5c65; font-size: 15px; margin-bottom: 24px; }
         input[type="text"] {
             width: 100%;
-            padding: 12px 15px;
-            margin-bottom: 22px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
+            padding: 13px 16px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(109, 26, 54, 0.16);
+            border-radius: 16px;
             font-size: 16px;
             box-sizing: border-box;
             outline: none;
+            background: rgba(255, 255, 255, 0.65);
+            color: #2c181e;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        input[type="text"]:focus { border-color: #6d1a36; }
+        input[type="text"]:focus { 
+            border-color: rgba(109, 26, 54, 0.45);
+            box-shadow: 0 0 0 3px rgba(109, 26, 54, 0.08);
+        }
         input[type="file"] { display: none; }
-        
-        /* Кнопка бургунди с кружевными вырезами по верхнему и нижнему краю */       
+
+        /* Выпуклая стеклянная линза Liquid Glass с тонировкой бургунди */
         .btn {
             position: relative;
-            background: #6d1a36;
-            color: #ffffff;
-            padding: 18px 28px;
-            font-size: 17px;
-            cursor: pointer;
             display: block;
+            padding: 19px 28px;
+            font-size: 17px;
             font-weight: 500;
-            letter-spacing: 0.4px;
-            border-radius: 30px;
-            border: 2px dashed rgba(255, 255, 255, 0.35);
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(55, 10, 25, 0.55);
+            cursor: pointer;
+            border-radius: 50px;
+            /* Прозрачное стекло с лёгкой тонировкой бургунди и световым переливом */
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.38) 0%,
+                rgba(135, 32, 66, 0.34) 35%,
+                rgba(109, 26, 54, 0.48) 80%,
+                rgba(165, 55, 90, 0.42) 100%
+            );
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            /* Внешняя светлая стеклянная кайма как на референсе */
+            border: 1.5px solid rgba(255, 255, 255, 0.78);
+            /* Многослойные внутренние блики и глубокая фаска линзы */
             box-shadow: 
-                0 0 0 4px #6d1a36,
-                0 0 0 6px #ffffff,
-                0 0 0 8px rgba(109, 26, 54, 0.25),
-                0 8px 20px rgba(109, 26, 54, 0.2);
-            transition: background 0.2s, transform 0.1s;
+                /* Внутренний яркий ободок света по краю стекла */
+                inset 0 2px 3px rgba(255, 255, 255, 0.85),
+                inset 0 -2px 3px rgba(255, 255, 255, 0.7),
+                /* Тёмная стеклянная глубина по периметру внутри линзы */
+                inset 0 0 14px rgba(72, 12, 32, 0.45),
+                inset 4px 0 8px rgba(72, 12, 32, 0.25),
+                inset -4px 0 8px rgba(72, 12, 32, 0.25),
+                /* Мягкая тень под кнопкой на карточке */
+                0 12px 24px rgba(88, 18, 42, 0.24),
+                0 2px 6px rgba(88, 18, 42, 0.15);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Дополнительный верхний блик на стекле */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 18px;
+            right: 18px;
+            height: 42%;
+            border-radius: 50px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
         }
         .btn:active { 
-            background: #521127; 
-            transform: scale(0.98);
+            transform: scale(0.97);
+            box-shadow: 
+                inset 0 1px 2px rgba(255, 255, 255, 0.6),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.5),
+                inset 0 0 18px rgba(60, 8, 25, 0.55),
+                0 6px 14px rgba(88, 18, 42, 0.22);
         }
-
         #status { margin-top: 20px; font-size: 15px; font-weight: 500; line-height: 1.4; }
     </style>
 </head>
