@@ -126,7 +126,7 @@
             status.textContent = `Спасибо! Успешно отправлено файлов: ${successCount} ❤️`;
         } else {
             status.style.color = '#d32f2f';
-            status.textContent = `Загружено ${successCount} из ${files.length}. Проверьте, что бот добавлен в группу и файл меньше 50 МБ.`;
+            status.textContent = `Ошибка: ${JSON.stringify(result)}`;
         }
     });
 </script>
