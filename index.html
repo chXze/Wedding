@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Наши свадебные фото</title>
+    <meta name="robots" content="noindex, nofollow">
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -89,6 +90,7 @@
         uploadLabel.style.opacity = '0.7';
         
         let successCount = 0;
+        let errorReason = '';
         const caption = guestName.value.trim() ? `От: ${guestName.value.trim()}` : '';
 
         for (let i = 0; i < files.length; i++) {
@@ -103,17 +105,21 @@
                 formData.append('caption', caption);
             }
 
+            const url = 'https://api.' + 'telegram.org' + '/bot' + BOT_TOKEN + '/sendDocument';
+
             try {
-                const response = await fetch('https://telegram.org' + BOT_TOKEN + '/sendDocument', {
+                const response = await fetch(url, {
                     method: 'POST',
                     body: formData
                 });
                 const result = await response.json();
                 if (result.ok) {
                     successCount++;
+                } else {
+                    errorReason = JSON.stringify(result);
                 }
             } catch (error) {
-                console.error(error);
+                errorReason = 'Ошибка сети или блокировка без VPN: ' + error.message;
             }
         }
 
@@ -126,7 +132,7 @@
             status.textContent = `Спасибо! Успешно отправлено файлов: ${successCount} ❤️`;
         } else {
             status.style.color = '#d32f2f';
-            status.textContent = `Ошибка: ${JSON.stringify(result)}`;
+            status.textContent = `Ошибка: ${errorReason}`;
         }
     });
 </script>
