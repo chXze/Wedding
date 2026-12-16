@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наши свадебные фото</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #fdfbf7;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid #f0ebe1;
+        }
+        h2 { margin-top: 0; font-weight: 600; color: #2c2c2c; }
+        p.subtitle { color: #777; font-size: 15px; margin-bottom: 20px; }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        input[type="text"]:focus { border-color: #c5a880; }
+        input[type="file"] { display: none; }
+        .btn {
+            background: #c5a880;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+            display: block;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn:active { background: #b0926a; }
+        #status { margin-top: 20px; font-size: 15px; font-weight: 500; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Делитесь моментами! 🥂</h2>
+    <p class="subtitle">Загрузите фото и видео с нашего праздника в общий архив в хорошем качестве</p>
+    
+    <input type="text" id="guestName" placeholder="Ваше имя (необязательно)">
+    
+    <label class="btn" id="uploadLabel">
+        Выбрать фото или видео
+        <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+    </label>
+    
+    <div id="status"></div>
+</div>
+
+<script>
+    const BOT_TOKEN = '9034464343:AAGGuUbuuU70MMWI7vc8KmWu5pOabIHBcQ8';
+    const CHAT_ID = '-5371189564';
+
+    const fileInput = document.getElementById('fileInput');
+    const guestName = document.getElementById('guestName');
+    const status = document.getElementById('status');
+    const uploadLabel = document.getElementById('uploadLabel');
+
+    fileInput.addEventListener('change', async function() {
+        const files = Array.from(this.files);
+        if (files.length === 0) return;
+
+        uploadLabel.style.pointerEvents = 'none';
+        uploadLabel.style.opacity = '0.7';
+        
+        let successCount = 0;
+        const caption = guestName.value.trim() ? `От: ${guestName.value.trim()}` : '';
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            status.style.color = '#333';
+            status.textContent = `Загружаем ${i + 1} из ${files.length}... Не закрывайте страницу`;
+
+            const formData = new FormData();
+            formData.append('chat_id', CHAT_ID);
+            formData.append('document', file);
+            if (caption && i === 0) {
+                formData.append('caption', caption);
+            }
+
+            try {
+                const response = await fetch('https://telegram.org' + BOT_TOKEN + '/sendDocument', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.ok) {
+                    successCount++;
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        uploadLabel.style.pointerEvents = 'auto';
+        uploadLabel.style.opacity = '1';
+        fileInput.value = '';
+
+        if (successCount === files.length) {
+            status.style.color = '#2e7d32';
+            status.textContent = `Спасибо! Успешно отправлено файлов: ${successCount} ❤️`;
+        } else {
+            status.style.color = '#d32f2f';
+            status.textContent = `Загружено ${successCount} из ${files.length}. Проверьте, что бот добавлен в группу и файл меньше 50 МБ.`;
+        }
+    });
+</script>
+
+</body>
+</html>
